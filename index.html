@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>NEXA — تواصل بلا حدود</title>
+  <meta name="description" content="NEXA منصة تواصل تجمع الناس بلا حدود.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #090d18;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #263149;
+    }
+    .logo { font-size: 27px; font-weight: bold; color: #65aaff; }
+    main { max-width: 900px; margin: auto; padding: 90px 22px; text-align: center; }
+    h1 { font-size: clamp(38px, 8vw, 65px); margin-bottom: 15px; }
+    h1 span { color: #65aaff; }
+    p { color: #aab6ca; font-size: 18px; line-height: 1.8; }
+    .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    button {
+      border: 0; border-radius: 12px; padding: 15px 25px;
+      background: #287de0; color: white; font-size: 16px; cursor: pointer;
+    }
+    button.secondary { background: #202c42; }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+      gap: 16px; margin-top: 70px;
+    }
+    .feature {
+      background: #121c2e; border: 1px solid #263149;
+      border-radius: 18px; padding: 25px;
+    }
+    footer { text-align: center; padding: 30px; color: #78869e; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NEXA</div>
+    <span>تواصل بلا حدود</span>
+  </header>
+
+  <main>
+    <h1>تواصل <span>بلا حدود</span></h1>
+    <p>مساحة تجمع الأصدقاء والعائلة في مكان واحد.
+      محادثات خاصة وتجربة تواصل بسيطة وآمنة.</p>
+
+    <div class="buttons">
+      <button onclick="alert('سيتم تفعيل التسجيل عند ربط نظام الحسابات')">إنشاء حساب</button>
+      <button class="secondary" onclick="alert('سيتم تفعيل تسجيل الدخول عند ربط قاعدة البيانات')">تسجيل الدخول</button>
+    </div>
+
+    <section class="features">
+      <div class="feature">
+        <h2>💬 المحادثات</h2>
+        <p>تواصل نصي مع الآخرين.</p>
+      </div>
+      <div class="feature">
+        <h2>📞 المكالمات</h2>
+        <p>مكالمات صوتية ومرئية للمشتركين.</p>
+      </div>
+      <div class="feature">
+        <h2>🌍 للجميع</h2>
+        <p>منصة عصرية بتصميم مناسب للهاتف.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 NEXA — All rights reserved</footer>
+</body>
+</html>
