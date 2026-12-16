@@ -1,80 +1,165 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d18">
-  <title>NEXA — تواصل بلا حدود</title>
-  <meta name="description" content="NEXA منصة تواصل تجمع الناس بلا حدود.">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #090d18;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #263149;
-    }
-    .logo { font-size: 27px; font-weight: bold; color: #65aaff; }
-    main { max-width: 900px; margin: auto; padding: 90px 22px; text-align: center; }
-    h1 { font-size: clamp(38px, 8vw, 65px); margin-bottom: 15px; }
-    h1 span { color: #65aaff; }
-    p { color: #aab6ca; font-size: 18px; line-height: 1.8; }
-    .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-    button {
-      border: 0; border-radius: 12px; padding: 15px 25px;
-      background: #287de0; color: white; font-size: 16px; cursor: pointer;
-    }
-    button.secondary { background: #202c42; }
-    .features {
-      display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-      gap: 16px; margin-top: 70px;
-    }
-    .feature {
-      background: #121c2e; border: 1px solid #263149;
-      border-radius: 18px; padding: 25px;
-    }
-    footer { text-align: center; padding: 30px; color: #78869e; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>NEXA — تواصل بلا حدود</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
+.logo{font-size:27px;font-weight:bold;color:#65aaff}
+main{max-width:900px;margin:auto;padding:65px 22px;text-align:center}
+h1{font-size:clamp(38px,8vw,65px);margin-bottom:15px}
+h1 span{color:#65aaff}
+p{color:#aab6ca;font-size:17px;line-height:1.8}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+button{border:0;border-radius:12px;padding:14px 24px;background:#287de0;color:white;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#202c42}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:60px}
+.feature{background:#121c2e;border:1px solid #263149;border-radius:18px;padding:25px}
+footer{text-align:center;padding:30px;color:#78869e}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.panel{width:100%;max-width:420px;background:#121c2e;border:1px solid #34435d;border-radius:20px;padding:25px;text-align:right}
+.panel h2{text-align:center}
+input{width:100%;padding:14px;margin:8px 0;background:#090d18;border:1px solid #34435d;border-radius:10px;color:white;font-size:16px}
+.panel button{width:100%;margin-top:10px}
+#status{min-height:28px;text-align:center;font-size:14px}
+.close{background:#303b50}
+#account{display:none;margin-top:20px}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">NEXA</div>
-    <span>تواصل بلا حدود</span>
-  </header>
+<header>
+<div class="logo">NEXA</div>
+<span>تواصل بلا حدود</span>
+</header>
 
-  <main>
-    <h1>تواصل <span>بلا حدود</span></h1>
-    <p>مساحة تجمع الأصدقاء والعائلة في مكان واحد.
-      محادثات خاصة وتجربة تواصل بسيطة وآمنة.</p>
+<main>
+<h1>تواصل <span>بلا حدود</span></h1>
+<p>مساحة تجمع الأصدقاء والعائلة في مكان واحد.
+محادثات خاصة وتجربة تواصل بسيطة وآمنة.</p>
 
-    <div class="buttons">
-      <button onclick="alert('سيتم تفعيل التسجيل عند ربط نظام الحسابات')">إنشاء حساب</button>
-      <button class="secondary" onclick="alert('سيتم تفعيل تسجيل الدخول عند ربط قاعدة البيانات')">تسجيل الدخول</button>
-    </div>
+<div class="buttons" id="authButtons">
+<button onclick="openModal('signup')">إنشاء حساب</button>
+<button class="secondary" onclick="openModal('login')">تسجيل الدخول</button>
+</div>
 
-    <section class="features">
-      <div class="feature">
-        <h2>💬 المحادثات</h2>
-        <p>تواصل نصي مع الآخرين.</p>
-      </div>
-      <div class="feature">
-        <h2>📞 المكالمات</h2>
-        <p>مكالمات صوتية ومرئية للمشتركين.</p>
-      </div>
-      <div class="feature">
-        <h2>🌍 للجميع</h2>
-        <p>منصة عصرية بتصميم مناسب للهاتف.</p>
-      </div>
-    </section>
-  </main>
+<div id="account">
+<p id="userEmail"></p>
+<button class="secondary" id="logout">تسجيل الخروج</button>
+</div>
 
-  <footer>© 2026 NEXA — All rights reserved</footer>
+<section class="features">
+<div class="feature"><h2>💬 المحادثات</h2><p>تواصل نصي مع الآخرين.</p></div>
+<div class="feature"><h2>📞 المكالمات</h2><p>مكالمات صوتية ومرئية للمشتركين.</p></div>
+<div class="feature"><h2>🌍 للجميع</h2><p>منصة عصرية بتصميم مناسب للهاتف.</p></div>
+</section>
+</main>
+
+<footer>© 2026 NEXA — All rights reserved</footer>
+
+<div class="modal" id="authModal">
+<div class="panel">
+<h2 id="formTitle">إنشاء حساب</h2>
+<input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+<input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+<p id="status"></p>
+<button id="submitAuth">إنشاء حساب</button>
+<button class="secondary" id="switchAuth">لدي حساب بالفعل</button>
+<button class="close" onclick="closeModal()">إغلاق</button>
+</div>
+</div>
+
+<script type="module">
+import {supabase} from "./supabase.js";
+
+const modal=document.getElementById("authModal");
+const status=document.getElementById("status");
+const submit=document.getElementById("submitAuth");
+const authButtons=document.getElementById("authButtons");
+const account=document.getElementById("account");
+const userEmail=document.getElementById("userEmail");
+
+let mode="signup";
+
+window.openModal=(selected)=>{
+ mode=selected;
+ document.getElementById("formTitle").textContent=
+ mode==="signup"?"إنشاء حساب":"تسجيل الدخول";
+ submit.textContent=mode==="signup"?"إنشاء حساب":"تسجيل الدخول";
+ document.getElementById("switchAuth").textContent=
+ mode==="signup"?"لدي حساب بالفعل":"إنشاء حساب جديد";
+ status.textContent="";
+ modal.classList.add("open");
+};
+
+window.closeModal=()=>modal.classList.remove("open");
+
+document.getElementById("switchAuth").onclick=()=>{
+ openModal(mode==="signup"?"login":"signup");
+};
+
+submit.onclick=async()=>{
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!email||!password){
+  status.textContent="أدخل البريد الإلكتروني وكلمة المرور.";
+  return;
+ }
+ if(password.length<6){
+  status.textContent="كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
+  return;
+ }
+
+ submit.disabled=true;
+ status.textContent="جارٍ الاتصال...";
+
+ try{
+  let result;
+
+  if(mode==="signup"){
+   result=await supabase.auth.signUp({email,password});
+  }else{
+   result=await supabase.auth.signInWithPassword({email,password});
+  }
+
+  if(result.error) throw result.error;
+
+  if(mode==="signup"&&!result.data.session){
+   status.textContent="تم إنشاء الحساب. افحص بريدك لتأكيد التسجيل.";
+  }else{
+   status.textContent="تم بنجاح.";
+   closeModal();
+  }
+ }catch(error){
+  status.textContent=error.message||"حدث خطأ أثناء العملية.";
+ }finally{
+  submit.disabled=false;
+ }
+};
+
+document.getElementById("logout").onclick=async()=>{
+ const {error}=await supabase.auth.signOut();
+ if(error) alert(error.message);
+};
+
+supabase.auth.onAuthStateChange((_event,session)=>{
+ const user=session?.user;
+ authButtons.style.display=user?"none":"flex";
+ account.style.display=user?"block":"none";
+ userEmail.textContent=user?"الحساب: "+user.email:"";
+});
+
+const {data:{session}}=await supabase.auth.getSession();
+authButtons.style.display=session?"none":"flex";
+account.style.display=session?"block":"none";
+userEmail.textContent=session?"الحساب: "+session.user.email:"";
+</script>
 </body>
 </html>
