@@ -1,165 +1,225 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d18">
+<meta name="theme-color" content="#090711">
 <title>NEXA — تواصل بلا حدود</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263149}
-.logo{font-size:27px;font-weight:bold;color:#65aaff}
-main{max-width:900px;margin:auto;padding:65px 22px;text-align:center}
-h1{font-size:clamp(38px,8vw,65px);margin-bottom:15px}
-h1 span{color:#65aaff}
-p{color:#aab6ca;font-size:17px;line-height:1.8}
-.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
-button{border:0;border-radius:12px;padding:14px 24px;background:#287de0;color:white;font-size:16px;cursor:pointer}
+body{margin:0;background:#090711;color:#fff;font-family:Arial,sans-serif}
+header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#100c1bcc;border-bottom:1px solid #ffffff16;position:sticky;top:0;z-index:2;backdrop-filter:blur(18px)}
+.logo{font-size:27px;font-weight:bold;color:#bd8cff}
+button{border:0;border-radius:12px;padding:12px 18px;background:#853fe8;color:white;font-size:15px;cursor:pointer}
 button:disabled{opacity:.5}
-.secondary{background:#202c42}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:60px}
-.feature{background:#121c2e;border:1px solid #263149;border-radius:18px;padding:25px}
-footer{text-align:center;padding:30px;color:#78869e}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:18px}
-.modal.open{display:flex}
-.panel{width:100%;max-width:420px;background:#121c2e;border:1px solid #34435d;border-radius:20px;padding:25px;text-align:right}
-.panel h2{text-align:center}
-input{width:100%;padding:14px;margin:8px 0;background:#090d18;border:1px solid #34435d;border-radius:10px;color:white;font-size:16px}
-.panel button{width:100%;margin-top:10px}
-#status{min-height:28px;text-align:center;font-size:14px}
-.close{background:#303b50}
-#account{display:none;margin-top:20px}
+.secondary{background:#ffffff12;color:#ddd}
+main{max-width:760px;margin:auto;padding:28px 16px 100px}
+h1{font-size:27px}
+.muted{color:#a99db9;line-height:1.7}
+.card{background:#171222;border:1px solid #ffffff17;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 10px 35px #0003}
+input,textarea{width:100%;padding:14px;margin:8px 0;background:#0e0a17;border:1px solid #ffffff20;border-radius:12px;color:white;font:inherit;outline:none}
+textarea{resize:vertical;min-height:100px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row button{flex:1}
+.post{white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
+.post-head{color:#c69aff;font-size:14px;margin-bottom:12px}
+#feedStatus,#authStatus{color:#c69aff;font-size:14px;min-height:22px}
+#app{display:none}
+#auth{max-width:420px;margin:65px auto;padding:20px}
+#auth h1{text-align:center}
+#auth .card{padding:25px}
+#auth button{width:100%;margin-top:9px}
+#accountBar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+footer{text-align:center;color:#766b83;padding:25px}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">NEXA</div>
-<span>تواصل بلا حدود</span>
+  <div class="logo">NEXA</div>
+  <span class="muted">تواصل بلا حدود</span>
+  <button class="secondary" id="logout" hidden>تسجيل الخروج</button>
 </header>
 
-<main>
-<h1>تواصل <span>بلا حدود</span></h1>
-<p>مساحة تجمع الأصدقاء والعائلة في مكان واحد.
-محادثات خاصة وتجربة تواصل بسيطة وآمنة.</p>
-
-<div class="buttons" id="authButtons">
-<button onclick="openModal('signup')">إنشاء حساب</button>
-<button class="secondary" onclick="openModal('login')">تسجيل الدخول</button>
-</div>
-
-<div id="account">
-<p id="userEmail"></p>
-<button class="secondary" id="logout">تسجيل الخروج</button>
-</div>
-
-<section class="features">
-<div class="feature"><h2>💬 المحادثات</h2><p>تواصل نصي مع الآخرين.</p></div>
-<div class="feature"><h2>📞 المكالمات</h2><p>مكالمات صوتية ومرئية للمشتركين.</p></div>
-<div class="feature"><h2>🌍 للجميع</h2><p>منصة عصرية بتصميم مناسب للهاتف.</p></div>
+<section id="auth">
+  <div class="card">
+    <h1>مرحباً بك في <span style="color:#bd8cff">NEXA</span></h1>
+    <p class="muted">منصة تجمع الناس والأفكار في مكان واحد.</p>
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+    <input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <button id="submitAuth">تسجيل الدخول</button>
+    <button class="secondary" id="switchAuth">إنشاء حساب جديد</button>
+    <p id="authStatus"></p>
+  </div>
 </section>
+
+<main id="app">
+  <div id="accountBar">
+    <div>
+      <h1>الرئيسية</h1>
+      <p class="muted" id="welcome"></p>
+    </div>
+    <button class="secondary" id="refresh">تحديث</button>
+  </div>
+
+  <section class="card">
+    <h3>ماذا تريد أن تشارك؟</h3>
+    <textarea id="postContent" maxlength="5000" placeholder="اكتب منشورك هنا..."></textarea>
+    <div class="row">
+      <button id="publish">نشر المنشور</button>
+    </div>
+    <p id="feedStatus"></p>
+  </section>
+
+  <h2>أحدث المنشورات</h2>
+  <section id="posts">
+    <p class="muted">جارٍ تحميل المنشورات...</p>
+  </section>
 </main>
 
-<footer>© 2026 NEXA — All rights reserved</footer>
-
-<div class="modal" id="authModal">
-<div class="panel">
-<h2 id="formTitle">إنشاء حساب</h2>
-<input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
-<input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password">
-<p id="status"></p>
-<button id="submitAuth">إنشاء حساب</button>
-<button class="secondary" id="switchAuth">لدي حساب بالفعل</button>
-<button class="close" onclick="closeModal()">إغلاق</button>
-</div>
-</div>
+<footer>© 2026 NEXA</footer>
 
 <script type="module">
 import {supabase} from "./supabase.js";
 
-const modal=document.getElementById("authModal");
-const status=document.getElementById("status");
-const submit=document.getElementById("submitAuth");
-const authButtons=document.getElementById("authButtons");
-const account=document.getElementById("account");
-const userEmail=document.getElementById("userEmail");
+const $ = id => document.getElementById(id);
+let mode = "login";
+let currentUser = null;
 
-let mode="signup";
+function message(id,text){$(id).textContent=text}
 
-window.openModal=(selected)=>{
- mode=selected;
- document.getElementById("formTitle").textContent=
- mode==="signup"?"إنشاء حساب":"تسجيل الدخول";
- submit.textContent=mode==="signup"?"إنشاء حساب":"تسجيل الدخول";
- document.getElementById("switchAuth").textContent=
- mode==="signup"?"لدي حساب بالفعل":"إنشاء حساب جديد";
- status.textContent="";
- modal.classList.add("open");
+function showApp(user){
+  currentUser=user;
+  $("auth").style.display=user?"none":"block";
+  $("app").style.display=user?"block":"none";
+  $("logout").hidden=!user;
+  if(user){
+    $("welcome").textContent="مرحباً، "+(user.email||"عضو NEXA");
+    loadPosts();
+  }
+}
+
+$("switchAuth").onclick=()=>{
+  mode=mode==="login"?"signup":"login";
+  $("submitAuth").textContent=mode==="login"?"تسجيل الدخول":"إنشاء حساب";
+  $("switchAuth").textContent=mode==="login"?"إنشاء حساب جديد":"لدي حساب بالفعل";
+  message("authStatus","");
 };
 
-window.closeModal=()=>modal.classList.remove("open");
+$("submitAuth").onclick=async()=>{
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email||!password){message("authStatus","أدخل البريد الإلكتروني وكلمة المرور.");return}
+  if(password.length<6){message("authStatus","كلمة المرور يجب ألا تقل عن 6 أحرف.");return}
 
-document.getElementById("switchAuth").onclick=()=>{
- openModal(mode==="signup"?"login":"signup");
+  $("submitAuth").disabled=true;
+  message("authStatus","جارٍ التنفيذ...");
+
+  try{
+    const result=mode==="login"
+      ? await supabase.auth.signInWithPassword({email,password})
+      : await supabase.auth.signUp({email,password});
+
+    if(result.error) throw result.error;
+
+    if(mode==="signup"&&!result.data.session){
+      message("authStatus","تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.");
+    }else{
+      message("authStatus","تم تسجيل الدخول.");
+      showApp(result.data.user);
+    }
+  }catch(error){
+    message("authStatus",error.message||"تعذر تنفيذ العملية.");
+  }finally{
+    $("submitAuth").disabled=false;
+  }
 };
 
-submit.onclick=async()=>{
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+$("logout").onclick=async()=>{
+  const {error}=await supabase.auth.signOut();
+  if(error){alert(error.message);return}
+  showApp(null);
+};
 
- if(!email||!password){
-  status.textContent="أدخل البريد الإلكتروني وكلمة المرور.";
-  return;
- }
- if(password.length<6){
-  status.textContent="كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
-  return;
- }
+async function loadPosts(){
+  $("posts").innerHTML='<p class="muted">جارٍ تحميل المنشورات...</p>';
 
- submit.disabled=true;
- status.textContent="جارٍ الاتصال...";
+  const {data,error}=await supabase
+    .from("posts")
+    .select("id,user_id,content,created_at")
+    .order("created_at",{ascending:false})
+    .limit(50);
 
- try{
-  let result;
-
-  if(mode==="signup"){
-   result=await supabase.auth.signUp({email,password});
-  }else{
-   result=await supabase.auth.signInWithPassword({email,password});
+  if(error){
+    $("posts").textContent="تعذر تحميل المنشورات: "+error.message;
+    return;
   }
 
-  if(result.error) throw result.error;
+  $("posts").replaceChildren();
 
-  if(mode==="signup"&&!result.data.session){
-   status.textContent="تم إنشاء الحساب. افحص بريدك لتأكيد التسجيل.";
-  }else{
-   status.textContent="تم بنجاح.";
-   closeModal();
+  if(!data.length){
+    $("posts").innerHTML='<div class="card muted">لا توجد منشورات بعد. كن أول من ينشر!</div>';
+    return;
   }
- }catch(error){
-  status.textContent=error.message||"حدث خطأ أثناء العملية.";
- }finally{
-  submit.disabled=false;
- }
+
+  for(const post of data){
+    const card=document.createElement("article");
+    card.className="card";
+
+    const author=document.createElement("div");
+    author.className="post-head";
+    author.textContent=post.user_id===currentUser?.id
+      ?"أنت"
+      :"عضو في NEXA";
+
+    const content=document.createElement("div");
+    content.className="post";
+    content.textContent=post.content;
+
+    const date=document.createElement("small");
+    date.className="muted";
+    date.textContent=new Date(post.created_at).toLocaleString("ar");
+
+    card.append(author,content,date);
+    $("posts").append(card);
+  }
+}
+
+$("publish").onclick=async()=>{
+  const content=$("postContent").value.trim();
+  if(!content){message("feedStatus","اكتب محتوى المنشور أولاً.");return}
+  if(!currentUser){message("feedStatus","سجّل الدخول أولاً.");return}
+
+  $("publish").disabled=true;
+  message("feedStatus","جارٍ نشر المنشور...");
+
+  try{
+    const {error}=await supabase.from("posts").insert({
+      user_id:currentUser.id,
+      content
+    });
+
+    if(error) throw error;
+
+    $("postContent").value="";
+    message("feedStatus","تم نشر المنشور بنجاح.");
+    await loadPosts();
+  }catch(error){
+    message("feedStatus","تعذر النشر: "+error.message);
+  }finally{
+    $("publish").disabled=false;
+  }
 };
 
-document.getElementById("logout").onclick=async()=>{
- const {error}=await supabase.auth.signOut();
- if(error) alert(error.message);
-};
+$("refresh").onclick=loadPosts;
 
 supabase.auth.onAuthStateChange((_event,session)=>{
- const user=session?.user;
- authButtons.style.display=user?"none":"flex";
- account.style.display=user?"block":"none";
- userEmail.textContent=user?"الحساب: "+user.email:"";
+  showApp(session?.user||null);
 });
 
-const {data:{session}}=await supabase.auth.getSession();
-authButtons.style.display=session?"none":"flex";
-account.style.display=session?"block":"none";
-userEmail.textContent=session?"الحساب: "+session.user.email:"";
+const {data:{session},error}=await supabase.auth.getSession();
+if(error) message("authStatus",error.message);
+showApp(session?.user||null);
 </script>
 </body>
 </html>
